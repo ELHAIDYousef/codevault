@@ -73,6 +73,7 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
                 || path.startsWith("/public/")
                 || path.startsWith("/swagger-ui")
                 || path.startsWith("/v3/api-docs")
-                || path.startsWith("/oauth2/");
+                || path.startsWith("/oauth2/")
+                || path.startsWith("/login/oauth2/");
     }
 }

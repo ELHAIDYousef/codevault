@@ -80,4 +80,12 @@ public class GlobalExceptionHandler {
     public ErrorResponse handleNoResourceFound(org.springframework.web.servlet.resource.NoResourceFoundException ex) {
         return new ErrorResponse("Resource not found", HttpStatus.NOT_FOUND.value());
     }
+
+    @ExceptionHandler(org.springframework.web.bind.MissingServletRequestParameterException.class)
+    @ResponseStatus(HttpStatus.BAD_REQUEST)
+    public ErrorResponse handleMissingParam(
+            org.springframework.web.bind.MissingServletRequestParameterException ex) {
+        return new ErrorResponse("Missing required parameter: " + ex.getParameterName(),
+                HttpStatus.BAD_REQUEST.value());
+    }
 }

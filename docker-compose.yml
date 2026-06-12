@@ -5,8 +5,8 @@ services:
     container_name: codevault-db
     environment:
       POSTGRES_DB: codevault
-      POSTGRES_USER: codevault
-      POSTGRES_PASSWORD: codevault123
+      POSTGRES_USER: ${DB_USERNAME}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
     ports:
       - "5432:5432"
     volumes:

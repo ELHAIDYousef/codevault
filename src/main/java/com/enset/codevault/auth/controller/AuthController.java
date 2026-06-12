@@ -8,6 +8,7 @@ import com.enset.codevault.auth.service.AuthService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 /**
@@ -40,5 +41,29 @@ public class AuthController {
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void logout(@Valid @RequestBody RefreshTokenRequest request) {
         authService.logout(request.getRefreshToken());
+    }
+
+    @GetMapping("/oauth2/token")
+    public ResponseEntity<?> getOAuth2Token(
+            @RequestParam(required = false) String accessToken,
+            @RequestParam(required = false) String refreshToken,
+            @RequestParam(required = false) String error) {
+
+        if (error != null) {
+            return ResponseEntity.badRequest()
+                    .body(new com.enset.codevault.exception.ErrorResponse(
+                            "OAuth2 login failed: " + error, 400));
+        }
+
+        if (accessToken == null || refreshToken == null) {
+            return ResponseEntity.badRequest()
+                    .body(new com.enset.codevault.exception.ErrorResponse(
+                            "Missing tokens", 400));
+        }
+
+        return ResponseEntity.ok(AuthResponse.builder()
+                .accessToken(accessToken)
+                .refreshToken(refreshToken)
+                .build());
     }
 }

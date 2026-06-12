@@ -1,0 +1,35 @@
+# ─── Environment — NEVER copy secrets into an image ───────────
+.env
+.env.example
+
+# ─── Git ──────────────────────────────────────────────────────
+.git/
+.gitignore
+.gitattributes
+
+# ─── IDE ──────────────────────────────────────────────────────
+.idea/
+*.iml
+*.iws
+.vscode/
+
+# ─── Maven build output — rebuilt inside Docker ───────────────
+target/
+
+# ─── Docker files themselves ──────────────────────────────────
+docker-compose.yml
+Dockerfile
+.dockerignore
+
+# ─── Documentation ────────────────────────────────────────────
+README.md
+HELP.md
+*.md
+
+# ─── Logs ─────────────────────────────────────────────────────
+*.log
+logs/
+
+# ─── OS ───────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
