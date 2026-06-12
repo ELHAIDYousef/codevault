@@ -1,0 +1,14 @@
+spring:
+  application:
+    name: codevault
+  profiles:
+    active: dev
+  jpa:
+    open-in-view: false
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+    time-zone: UTC
+
+server:
+  port: 8080
