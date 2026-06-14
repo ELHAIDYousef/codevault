@@ -88,4 +88,59 @@ public class GlobalExceptionHandler {
         return new ErrorResponse("Missing required parameter: " + ex.getParameterName(),
                 HttpStatus.BAD_REQUEST.value());
     }
+
+    @ExceptionHandler(SnippetNotFoundException.class)
+    @ResponseStatus(HttpStatus.NOT_FOUND)
+    public ErrorResponse handleSnippetNotFound(SnippetNotFoundException ex) {
+        return new ErrorResponse(ex.getMessage(), HttpStatus.NOT_FOUND.value());
+    }
+
+    @ExceptionHandler(UnauthorizedAccessException.class)
+    @ResponseStatus(HttpStatus.FORBIDDEN)
+    public ErrorResponse handleUnauthorizedAccess(UnauthorizedAccessException ex) {
+        return new ErrorResponse(ex.getMessage(), HttpStatus.FORBIDDEN.value());
+    }
+
+    @ExceptionHandler(InvalidShareTokenException.class)
+    @ResponseStatus(HttpStatus.NOT_FOUND)
+    public ErrorResponse handleInvalidShareToken(InvalidShareTokenException ex) {
+        return new ErrorResponse(ex.getMessage(), HttpStatus.NOT_FOUND.value());
+    }
+
+    @ExceptionHandler(SnippetAlreadySharedException.class)
+    @ResponseStatus(HttpStatus.CONFLICT)
+    public ErrorResponse handleAlreadyShared(SnippetAlreadySharedException ex) {
+        return new ErrorResponse(ex.getMessage(), HttpStatus.CONFLICT.value());
+    }
+
+    @ExceptionHandler(CollectionNotFoundException.class)
+    @ResponseStatus(HttpStatus.NOT_FOUND)
+    public ErrorResponse handleCollectionNotFound(CollectionNotFoundException ex) {
+        return new ErrorResponse(ex.getMessage(), HttpStatus.NOT_FOUND.value());
+    }
+
+    @ExceptionHandler(SnippetNotInCollectionException.class)
+    @ResponseStatus(HttpStatus.BAD_REQUEST)
+    public ErrorResponse handleSnippetNotInCollection(SnippetNotInCollectionException ex) {
+        return new ErrorResponse(ex.getMessage(), HttpStatus.BAD_REQUEST.value());
+    }
+
+    @ExceptionHandler(UserNotFoundException.class)
+    @ResponseStatus(HttpStatus.NOT_FOUND)
+    public ErrorResponse handleUserNotFound(UserNotFoundException ex) {
+        return new ErrorResponse(ex.getMessage(), HttpStatus.NOT_FOUND.value());
+    }
+
+    @ExceptionHandler(UserAlreadyDeactivatedException.class)
+    @ResponseStatus(HttpStatus.CONFLICT)
+    public ErrorResponse handleUserAlreadyDeactivated(UserAlreadyDeactivatedException ex) {
+        return new ErrorResponse(ex.getMessage(), HttpStatus.CONFLICT.value());
+    }
+
+    @ExceptionHandler(org.springframework.security.authentication.DisabledException.class)
+    @ResponseStatus(HttpStatus.FORBIDDEN)
+    public ErrorResponse handleDisabled(
+            org.springframework.security.authentication.DisabledException ex) {
+        return new ErrorResponse("Account is deactivated", HttpStatus.FORBIDDEN.value());
+    }   
 }
