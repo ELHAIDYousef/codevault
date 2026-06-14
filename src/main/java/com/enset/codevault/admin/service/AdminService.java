@@ -2,6 +2,8 @@ package com.enset.codevault.admin.service;
 
 import com.enset.codevault.audit.entity.AuditLog;
 import com.enset.codevault.audit.service.AuditLogService;
+import com.enset.codevault.comment.repository.CommentRepository;
+import com.enset.codevault.exception.SnippetNotFoundException;
 import com.enset.codevault.exception.UserAlreadyDeactivatedException;
 import com.enset.codevault.exception.UserNotFoundException;
 import com.enset.codevault.snippet.entity.Snippet;
@@ -29,6 +31,7 @@ public class AdminService {
     private final UserRepository userRepository;
     private final SnippetRepository snippetRepository;
     private final AuditLogService auditLogService;
+    private final CommentRepository commentRepository;
 
     public Page<UserSummaryPageResponse> getUsers(
             String email,
@@ -100,7 +103,7 @@ public class AdminService {
     @Transactional
     public void deleteSnippet(Long snippetId) {
         Snippet snippet = snippetRepository.findById(snippetId)
-                .orElseThrow(() -> new com.enset.codevault.exception.SnippetNotFoundException(snippetId));
+                .orElseThrow(() -> new SnippetNotFoundException(snippetId));
 
         String adminEmail = SecurityContextHolder.getContext()
                 .getAuthentication().getName();
@@ -114,6 +117,7 @@ public class AdminService {
                         + " owned by: " + snippet.getOwner().getEmail()
         );
 
+        commentRepository.deleteAllBySnippetId(snippetId);
         snippetRepository.delete(snippet);
     }
 

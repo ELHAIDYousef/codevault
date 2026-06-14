@@ -45,4 +45,8 @@ public interface SnippetRepository extends JpaRepository<Snippet, Long>,
 
     @EntityGraph(attributePaths = {"owner", "tags"})
     Optional<Snippet> findWithDetailsByShareToken(String shareToken);
+
+    @Modifying
+    @Query("UPDATE Snippet s SET s.commentCount = s.commentCount - 1 WHERE s.id = :id AND s.commentCount > 0")
+    void decrementCommentCount(@Param("id") Long id);
 }

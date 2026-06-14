@@ -1,5 +1,6 @@
 package com.enset.codevault.snippet.service;
 
+import com.enset.codevault.comment.repository.CommentRepository;
 import com.enset.codevault.common.enums.Visibility;
 import com.enset.codevault.exception.InvalidShareTokenException;
 import com.enset.codevault.exception.SnippetAlreadySharedException;
@@ -36,6 +37,7 @@ public class SnippetService {
     private final UserRepository userRepository;
     private final TagService tagService;
     private final SnippetMapper snippetMapper;
+    private final CommentRepository commentRepository;
 
     @Transactional
     public SnippetResponse create(CreateSnippetRequest request, String email) {
@@ -105,6 +107,8 @@ public class SnippetService {
     public void delete(Long id, String email) {
         Snippet snippet = snippetRepository.findByIdAndOwnerEmail(id, email)
                 .orElseThrow(() -> new SnippetNotFoundException(id));
+
+        commentRepository.deleteAllBySnippetId(id);
         snippetRepository.delete(snippet);
     }
 

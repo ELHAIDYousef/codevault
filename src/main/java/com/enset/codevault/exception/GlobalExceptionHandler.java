@@ -142,5 +142,17 @@ public class GlobalExceptionHandler {
     public ErrorResponse handleDisabled(
             org.springframework.security.authentication.DisabledException ex) {
         return new ErrorResponse("Account is deactivated", HttpStatus.FORBIDDEN.value());
-    }   
+    }
+
+    @ExceptionHandler(CommentNotFoundException.class)
+    @ResponseStatus(HttpStatus.NOT_FOUND)
+    public ErrorResponse handleCommentNotFound(CommentNotFoundException ex) {
+        return new ErrorResponse(ex.getMessage(), HttpStatus.NOT_FOUND.value());
+    }
+
+    @ExceptionHandler(CannotReplyToReplyException.class)
+    @ResponseStatus(HttpStatus.BAD_REQUEST)
+    public ErrorResponse handleCannotReplyToReply(CannotReplyToReplyException ex) {
+        return new ErrorResponse(ex.getMessage(), HttpStatus.BAD_REQUEST.value());
+    }
 }
