@@ -47,4 +47,18 @@ public class SearchService {
         return snippetRepository.findAll(spec, pageable)
                 .map(snippetMapper::toResponse);
     }
+
+    public Page<SnippetResponse> getPublicFeed(
+            String language,
+            List<String> tags,
+            Pageable pageable
+    ) {
+        Specification<Snippet> spec = Specification.allOf(
+                SnippetSpecification.isPublic(),
+                SnippetSpecification.hasLanguage(language),
+                SnippetSpecification.hasAllTags(tags)
+        );
+        return snippetRepository.findAll(spec, pageable)
+                .map(snippetMapper::toResponse);
+    }
 }

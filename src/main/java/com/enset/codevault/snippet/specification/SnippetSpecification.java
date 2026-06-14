@@ -84,4 +84,9 @@ public class SnippetSpecification {
             return cb.and(predicates.toArray(new jakarta.persistence.criteria.Predicate[0]));
         };
     }
+
+    public static Specification<Snippet> isPublic() {
+        return (root, query, cb) ->
+                cb.equal(root.get("visibility"), Visibility.PUBLIC);
+    }
 }

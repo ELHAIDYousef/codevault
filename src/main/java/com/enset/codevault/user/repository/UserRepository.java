@@ -2,6 +2,7 @@ package com.enset.codevault.user.repository;
 
 import com.enset.codevault.user.entity.User;
 import com.enset.codevault.user.enums.Provider;
+import org.springframework.data.jpa.repository.EntityGraph;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -40,5 +41,11 @@ public interface UserRepository extends JpaRepository<User, Long> {
     );
 
     Optional<User> findByIdAndActiveTrue(Long id);
+
+    @EntityGraph(attributePaths = {"websites"})
+    Optional<User> findWithWebsitesByEmail(String email);
+
+    @EntityGraph(attributePaths = {"websites"})
+    Optional<User> findWithWebsitesByUsername(String username);
 
 }

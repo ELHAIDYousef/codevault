@@ -179,4 +179,18 @@ public class GlobalExceptionHandler {
     public ErrorResponse handleNotSaved(NotSavedException ex) {
         return new ErrorResponse(ex.getMessage(), HttpStatus.BAD_REQUEST.value());
     }
+
+    @ExceptionHandler(org.hibernate.LazyInitializationException.class)
+    @ResponseStatus(HttpStatus.INTERNAL_SERVER_ERROR)
+    public ErrorResponse handleLazyInit(org.hibernate.LazyInitializationException ex) {
+        return new ErrorResponse("Data loading error: " + ex.getMessage(),
+                HttpStatus.INTERNAL_SERVER_ERROR.value());
+    }
+    @ExceptionHandler(org.springframework.web.HttpRequestMethodNotSupportedException.class)
+    @ResponseStatus(HttpStatus.METHOD_NOT_ALLOWED)
+    public ErrorResponse handleMethodNotSupported(
+            org.springframework.web.HttpRequestMethodNotSupportedException ex) {
+        return new ErrorResponse("Method not allowed: " + ex.getMethod(),
+                HttpStatus.METHOD_NOT_ALLOWED.value());
+    }
 }
