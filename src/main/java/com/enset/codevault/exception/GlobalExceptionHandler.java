@@ -155,4 +155,28 @@ public class GlobalExceptionHandler {
     public ErrorResponse handleCannotReplyToReply(CannotReplyToReplyException ex) {
         return new ErrorResponse(ex.getMessage(), HttpStatus.BAD_REQUEST.value());
     }
+
+    @ExceptionHandler(AlreadyStaredException.class)
+    @ResponseStatus(HttpStatus.CONFLICT)
+    public ErrorResponse handleAlreadyStarred(AlreadyStaredException ex) {
+        return new ErrorResponse(ex.getMessage(), HttpStatus.CONFLICT.value());
+    }
+
+    @ExceptionHandler(NotStaredException.class)
+    @ResponseStatus(HttpStatus.BAD_REQUEST)
+    public ErrorResponse handleNotStarred(NotStaredException ex) {
+        return new ErrorResponse(ex.getMessage(), HttpStatus.BAD_REQUEST.value());
+    }
+
+    @ExceptionHandler(AlreadySavedException.class)
+    @ResponseStatus(HttpStatus.CONFLICT)
+    public ErrorResponse handleAlreadySaved(AlreadySavedException ex) {
+        return new ErrorResponse(ex.getMessage(), HttpStatus.CONFLICT.value());
+    }
+
+    @ExceptionHandler(NotSavedException.class)
+    @ResponseStatus(HttpStatus.BAD_REQUEST)
+    public ErrorResponse handleNotSaved(NotSavedException ex) {
+        return new ErrorResponse(ex.getMessage(), HttpStatus.BAD_REQUEST.value());
+    }
 }

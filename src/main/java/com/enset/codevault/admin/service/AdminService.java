@@ -13,6 +13,8 @@ import com.enset.codevault.user.dto.UserSummaryPageResponse;
 import com.enset.codevault.user.entity.User;
 import com.enset.codevault.user.enums.Role;
 import com.enset.codevault.user.repository.UserRepository;
+import com.enset.codevault.star.repository.StarRepository;
+import com.enset.codevault.save.repository.SaveRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -32,6 +34,8 @@ public class AdminService {
     private final SnippetRepository snippetRepository;
     private final AuditLogService auditLogService;
     private final CommentRepository commentRepository;
+    private final StarRepository starRepository;
+    private final SaveRepository saveRepository;
 
     public Page<UserSummaryPageResponse> getUsers(
             String email,
@@ -117,6 +121,8 @@ public class AdminService {
                         + " owned by: " + snippet.getOwner().getEmail()
         );
 
+        starRepository.deleteAllBySnippetId(snippetId);
+        saveRepository.deleteAllBySnippetId(snippetId);
         commentRepository.deleteAllBySnippetId(snippetId);
         snippetRepository.delete(snippet);
     }

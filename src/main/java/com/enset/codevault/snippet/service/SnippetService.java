@@ -16,6 +16,8 @@ import com.enset.codevault.snippet.specification.SnippetSpecification;
 import com.enset.codevault.tag.service.TagService;
 import com.enset.codevault.user.entity.User;
 import com.enset.codevault.user.repository.UserRepository;
+import com.enset.codevault.star.repository.StarRepository;
+import com.enset.codevault.save.repository.SaveRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -38,6 +40,8 @@ public class SnippetService {
     private final TagService tagService;
     private final SnippetMapper snippetMapper;
     private final CommentRepository commentRepository;
+    private final StarRepository starRepository;
+    private final SaveRepository saveRepository;
 
     @Transactional
     public SnippetResponse create(CreateSnippetRequest request, String email) {
@@ -109,6 +113,8 @@ public class SnippetService {
                 .orElseThrow(() -> new SnippetNotFoundException(id));
 
         commentRepository.deleteAllBySnippetId(id);
+        starRepository.deleteAllBySnippetId(id);
+        saveRepository.deleteAllBySnippetId(id);
         snippetRepository.delete(snippet);
     }
 
